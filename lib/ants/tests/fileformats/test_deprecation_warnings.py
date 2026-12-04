@@ -32,7 +32,7 @@ class TestWarnings(ants.tests.TestCase):
         with patch("ants.io.load.load_landsea_mask"):
             with pytest.warns(FutureWarning, match=message):
                 ants.fileformats.load_landsea_mask(
-                    "test_ants_load_landea_mask_fake_filepath"
+                    "test_ants_load_landsea_mask_fake_filepath"
                 )
 
     def test_ants_load_grid(self):
