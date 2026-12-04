@@ -7,6 +7,7 @@ import re
 from unittest.mock import patch
 
 import ants
+import pytest
 
 
 class TestWarnings(ants.tests.TestCase):
@@ -18,7 +19,7 @@ class TestWarnings(ants.tests.TestCase):
             "ants.load has been deprecated. Please use ants.io.load.load instead."
         )
         with patch("ants.io.load.load"):
-            with self.assertRaisesRegex(FutureWarning, message):
+            with pytest.warns(FutureWarning, match=message):
                 ants.load("test_ants_load_fake_filepath")
 
     def test_ants_load_landsea_mask(self):
@@ -29,7 +30,7 @@ class TestWarnings(ants.tests.TestCase):
             "use ants.io.load.load_landsea_mask instead"
         )
         with patch("ants.io.load.load_landsea_mask"):
-            with self.assertRaisesRegex(FutureWarning, message):
+            with pytest.warns(FutureWarning, match=message):
                 ants.fileformats.load_landsea_mask(
                     "test_ants_load_landea_mask_fake_filepath"
                 )
@@ -42,7 +43,7 @@ class TestWarnings(ants.tests.TestCase):
             "ants.io.load.load_grid instead."
         )
         with patch("ants.io.load.load_grid"):
-            with self.assertRaisesRegex(FutureWarning, message):
+            with pytest.warns(FutureWarning, match=message):
                 ants.load_grid("test_ants_load_grid_fake_filepath")
 
     def test_ants_load_cube(self):
@@ -53,7 +54,7 @@ class TestWarnings(ants.tests.TestCase):
             "ants.io.load.load_cube instead."
         )
         with patch("ants.io.load.load_cube"):
-            with self.assertRaisesRegex(FutureWarning, message):
+            with pytest.warns(FutureWarning, match=message):
                 ants.load_cube("test_ants_load_cube_fake_filepath")
 
     def test_ants_load_cubes(self):
@@ -64,7 +65,7 @@ class TestWarnings(ants.tests.TestCase):
             "ants.io.load.load_cubes instead."
         )
         with patch("ants.io.load.load_cubes"):
-            with self.assertRaisesRegex(FutureWarning, message):
+            with pytest.warns(FutureWarning, match=message):
                 ants.load_cubes("test_ants_load_fake_filepath")
 
     def test_ants_load_raw(self):
@@ -75,7 +76,7 @@ class TestWarnings(ants.tests.TestCase):
             "ants.io.load.load_raw instead."
         )
         with patch("ants.io.load.load_raw"):
-            with self.assertRaisesRegex(FutureWarning, message):
+            with pytest.warns(FutureWarning, match=message):
                 ants.load_raw("test_ants_load_fake_filepath")
 
     def test_ants_load_um_vertical(self):
@@ -87,7 +88,7 @@ class TestWarnings(ants.tests.TestCase):
             "remove_level_zero=True"
         )
         with patch("ants.fileformats.namelist.load_vertical"):
-            with self.assertRaisesRegex(FutureWarning, message):
+            with pytest.warns(FutureWarning, match=message):
                 ants.fileformats.namelist.load_um_vertical(
                     "test_ants_load_fake_filepath"
                 )
@@ -101,7 +102,7 @@ class TestWarnings(ants.tests.TestCase):
             "remove_level_zero=False"
         )
         with patch("ants.fileformats.namelist.load_vertical"):
-            with self.assertRaisesRegex(FutureWarning, message):
+            with pytest.warns(FutureWarning, match=message):
                 ants.fileformats.namelist.load_lfric_vertical(
                     "test_ants_load_fake_filepath"
                 )
