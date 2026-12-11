@@ -88,4 +88,4 @@ def load_raw(*args, **kwargs):
         "instead.",
         FutureWarning,
     )
-    return ants.io.load.load_raw
+    return ants.io.load.load_raw(*args, **kwargs)
