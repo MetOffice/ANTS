@@ -271,8 +271,6 @@ fi
         [[[environment]]]
             ROSE_TASK_APP = rose_ana
             ROSE_APP_OPT_CONF_KEYS = general_regrid_metadata
-            ANTS_KGO_DIRECTORY_OVERRIDE=/data/users/alasdair.roy/KGO/ANTS/metadata
-
 
     [[rose_ana_general_regrid]]
         inherit = ROSE_ANA
