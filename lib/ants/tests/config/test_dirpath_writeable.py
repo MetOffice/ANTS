@@ -20,7 +20,7 @@ class TestDirpathWriteable(ants.tests.TestCase):
         self.addCleanup(temp_dir.cleanup)
         self.dirpath = temp_dir.name
         self.filepath = os.path.join(self.dirpath, "file.nc")
-        self.msg = "You do not have read-write-execute permissions to"
+        self.msg = "You do not have write-execute permissions to"
 
         # Store the original permissions
         self.mode = os.stat(self.dirpath).st_mode
@@ -54,24 +54,24 @@ class TestDirpathWriteable(ants.tests.TestCase):
         with self.assertRaisesRegex(IOError, self.msg):
             dirpath_writeable(self.filepath)
 
-    def test_write_execute_only(self):
+    def test_write_only(self):
         """
-        Make the directory path write-execute. It is possible to create
-        a file in this case, however we enforce stricter conditions of
-        also being able to read.
+        Make the directory path write only permissions. Without execute
+        permissions a file cannot be made.
         """
-        # Change the directory permissions to write and execute for the user
-        os.chmod(self.dirpath, stat.S_IXUSR | stat.S_IWUSR)
+        # Change the directory permissions to write for the user
+        os.chmod(self.dirpath, stat.S_IWUSR)
 
         with self.assertRaisesRegex(IOError, self.msg):
             dirpath_writeable(self.filepath)
 
-    def test_read_write_execute(self):
+    def test_write_execute(self):
         """
-        Make the directory path read-write-execute, which is allowed.
+        Make the directory path write-execute, which is sufficient for
+        writing a file to a directory.
         """
-        # Change the directory permissions to read, write, execute
-        os.chmod(self.dirpath, stat.S_IRUSR | stat.S_IXUSR | stat.S_IWUSR)
+        # Change the directory permissions to write and execute
+        os.chmod(self.dirpath, stat.S_IXUSR | stat.S_IWUSR)
 
         expected = os.path.realpath(self.filepath)
         result = dirpath_writeable(self.filepath)

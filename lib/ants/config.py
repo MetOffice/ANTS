@@ -114,22 +114,22 @@ def filepath_readable(filepath):
 
 def dirpath_writeable(filepath):
     """
-    Check read-write-execute permissions of the parent of the path, creating it
+    Check write-execute permissions of the parent of the path, creating it
     if it does not exist.
 
     Parameters
     ----------
     filepath : str
-        File path to check read-write-execute permissions.
+        File path to check write-execute permissions.
         The path is expanded in the case of environmental variables and '~'.
         Symbolic links are also supported in the path.
-        The directory the file is contained in is checked for read-write-execute
+        The directory the file is contained in is checked for write-execute
         permissions.
 
     Raises
     ------
     IOError
-        If the directory path does not have read-write-execute permissions.
+        If the directory path does not have write-execute permissions.
 
     Returns
     -------
@@ -143,8 +143,9 @@ def dirpath_writeable(filepath):
     dirpath = os.path.dirname(filepath)
     if not os.path.exists(dirpath):
         os.makedirs(dirpath)
-    if not os.access(dirpath, os.R_OK | os.X_OK | os.W_OK):
-        msg = "You do not have read-write-execute permissions to {}"
+
+    if not os.access(dirpath, os.X_OK | os.W_OK):
+        msg = "You do not have write-execute permissions to {}"
         msg = msg.format(dirpath)
         raise IOError(msg)
     return filepath
